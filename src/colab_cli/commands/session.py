@@ -383,16 +383,14 @@ def stop(
         return
 
     name = state.resolve_session(session)
-    s = state.get_session(name, ignore_missing_session=True)
-    if not s:
-        typer.echo(f"[colab] Session '{name}' not found.")
-        return
+    s = state.get_session(name)
     _stopOne(name, s)
     typer.echo("[colab] Session terminated.")
 
 
 def register(app: typer.Typer):
     app.command()(new)
+    app.command(name="start", hidden=True)(new)
     app.command(name="sessions")(sessions_command)
     app.command(name="restart-kernel")(restart_kernel)
     app.command()(status)
