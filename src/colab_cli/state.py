@@ -21,6 +21,8 @@ from typing import Dict, Optional, Tuple, Iterator, IO
 import filelock
 from pydantic import BaseModel
 
+DEFAULT_SESSIONS_PATH = "~/.config/colab-cli/sessions.json"
+
 
 class SessionState(BaseModel):
     name: str
@@ -133,7 +135,7 @@ class SettingsStore(_LockedFileStore):
 class StateStore(_LockedFileStore):
     def __init__(self, path: Optional[str] = None):
         if not path:
-            path = os.path.expanduser("~/.config/colab-cli/sessions.json")
+            path = os.path.expanduser(DEFAULT_SESSIONS_PATH)
         super().__init__(path)
 
     def _load_raw(self, f) -> Dict[str, SessionState]:
